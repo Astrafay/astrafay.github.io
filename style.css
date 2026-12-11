@@ -93,9 +93,10 @@ section.plain{border-bottom:none}
 .wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:0;border-top:1px solid var(--rule)}
 .wall-col{padding:26px 30px 28px 0;border-right:1px solid var(--rule)}
 .wall-col:last-child{border-right:none}
-.wall-h{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--bronze)}
+.wall-h{display:flex;align-items:flex-start;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--bronze);min-height:48px}
+.wall-h img{margin-top:1px}
 .wall-h img,.wall-h svg{width:22px;height:15px;flex:0 0 22px;border:1px solid rgba(20,35,51,.14);object-fit:cover}
-.wall-h h4{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.wall-h h4{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);line-height:1.35}
 .wall-col ul{list-style:none}
 .wall-col li{font-size:15px;color:var(--ink);line-height:1.5;padding:5px 0;font-weight:350}
 
