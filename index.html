@@ -1,811 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Astrafay — Strategic Advisory</title>
-  <meta name="description" content="UAE-based strategic advisory firm operating at the intersection of government, capital, and transformation across the GCC, MENA, and Africa." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <style>
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      grid-template-rows: 1fr;
-      padding-top: 4.5rem;
-      background: var(--paper);
-    }
-    #hero > * { min-height: calc(100vh - 4.5rem); }
-    .hero-left {
-      padding: 8rem 5rem 7rem 5rem;
-      display: flex; flex-direction: column; justify-content: center;
-      position: relative; z-index: 1;
-    }
-    .hero-geo {
-      font-family: var(--ff-mono);
-      font-size: 0.68rem; letter-spacing: 0.32em; text-transform: uppercase;
-      color: var(--gold);
-      display: flex; align-items: center; gap: 0.8rem;
-      margin-bottom: 2.2rem;
-    }
-    .hero-geo::before { content:''; display:block; width:2.2rem; height:1px; background:var(--gold); }
-    .hero-h1 {
-      font-family: var(--ff-head);
-      font-size: clamp(3.4rem, 5.5vw, 5.8rem);
-      font-weight: 700; line-height: 1.05; letter-spacing: -0.025em;
-      color: var(--ink); margin-bottom: 2.2rem;
-    }
-    .hero-h1 .italic-line { font-style: italic; font-weight: 400; color: var(--gold); }
-    .hero-sub { font-size: 1.12rem; color: var(--mid); max-width: 46ch; line-height: 1.8; margin-bottom: 3.5rem; }
-    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .hero-right {
-      position: relative; overflow: hidden;
-      background: #f9f3e8;
-      min-height: 60vh;
-    }
-    .hero-right-overlay { display: none; }
-    .hero-abstract {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      display: block;
-    }
-    .hero-vertical-text {
-      position: absolute; right: 2.5rem; top: 50%;
-      transform: translateY(-50%) rotate(90deg);
-      transform-origin: center center;
-      font-family: var(--ff-mono); font-size: 0.58rem;
-      letter-spacing: 0.28em; text-transform: uppercase;
-      color: rgba(160,110,20,0.4); white-space: nowrap;
-    }
-    .hero-stat-block { position: absolute; bottom: 3.5rem; left: 3.5rem; display: flex; gap: 3rem; }
-    .stat { display: flex; flex-direction: column; gap: 0.2rem; }
-    .stat-num { font-family: var(--ff-head); font-size: 3.2rem; font-weight: 700; color: var(--ink); line-height: 1; }
-    .stat-label { font-family: var(--ff-mono); font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); }
-
-    /* ── LOGO TICKER STRIP (dark) ── */
-    .ticker-strip {
-      background: #111;
-      overflow: hidden; padding: 1.1rem 0;
-      border-top: 1px solid rgba(201,169,110,0.15);
-      border-bottom: 1px solid rgba(201,169,110,0.15);
-    }
-    .ticker-strip-track {
-      display: flex; align-items: center;
-      animation: ticker-ltr 60s linear infinite;
-      white-space: nowrap; will-change: transform;
-    }
-    .ticker-strip-item {
-      display: inline-flex; align-items: center;
-      padding: 0 2rem; gap: 2rem; flex-shrink: 0;
-    }
-    .ticker-strip-item::after { content:'·'; color: var(--gold); font-size:1.1rem; }
-    /* Inline SVG logo containers */
-    .t-logo {
-      height: 18px; display: inline-flex; align-items: center;
-      flex-shrink: 0;
-    }
-    .t-logo svg { height: 18px; width: auto; fill: rgba(250,248,244,0.55); }
-    .t-logo svg:hover { fill: rgba(250,248,244,0.9); }
-    .t-text {
-      font-family: var(--ff-mono); font-size: 0.62rem;
-      letter-spacing: 0.18em; text-transform: uppercase;
-      color: rgba(250,248,244,0.45); white-space: nowrap;
-    }
-    @keyframes ticker-ltr { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-
-    /* ── INTRO ── */
-    #intro { background: var(--paper); padding: 7rem 0 6rem; }
-    .intro-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 6rem; align-items: center; }
-    .intro-quote {
-      font-family: var(--ff-sub); font-size: clamp(1.9rem, 2.8vw, 2.6rem);
-      font-weight: 300; font-style: italic; line-height: 1.35;
-      color: var(--ink); border-left: 2px solid var(--gold); padding-left: 2rem;
-    }
-    .intro-body { font-size: 1.12rem; color: var(--mid); line-height: 1.85; margin-bottom: 1.5rem; }
-
-    /* ── SERVICES PREVIEW ── */
-    #services-preview { background: var(--cream); padding: 7rem 0; }
-    .services-preview-header {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      margin-bottom: 4rem; padding-bottom: 2rem; border-bottom: 1px solid var(--rule);
-    }
-    .services-4-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--rule-lt); border-left: 1px solid var(--rule-lt);
-    }
-    .svc-card {
-      padding: 2.8rem 2rem; border-right: 1px solid var(--rule-lt);
-      border-bottom: 1px solid var(--rule-lt); transition: background 0.25s;
-      position: relative; overflow: hidden;
-    }
-    .svc-card::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--gold); transition:width 0.4s; }
-    .svc-card:hover::after { width:100%; }
-    .svc-card:hover { background: rgba(201,169,110,0.04); }
-    .svc-num { font-family:var(--ff-mono); font-size:0.6rem; letter-spacing:0.2em; color:var(--gold); margin-bottom:1.8rem; }
-    .svc-title { font-family:var(--ff-head); font-size:1.25rem; font-weight:700; line-height:1.25; margin-bottom:1rem; }
-    .svc-body { font-size:0.98rem; color:var(--mid); line-height:1.75; }
-
-    /* ── GEOGRAPHIC PRESENCE ── */
-    #presence { background: linear-gradient(135deg, #1e1a11 0%, #242018 100%); padding: 5rem 0; }
-    .presence-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:3.5rem; }
-    .geo-row { display:flex; gap:0; border-top:1px solid rgba(250,248,244,0.07); border-left:1px solid rgba(250,248,244,0.07); }
-    .geo-cell { flex:1; border-right:1px solid rgba(250,248,244,0.07); border-bottom:1px solid rgba(250,248,244,0.07); padding:2.5rem 2rem; }
-    .geo-region { font-family:var(--ff-mono); font-size:0.6rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; }
-    .geo-title { font-family:var(--ff-sub); font-size:1.4rem; font-weight:300; color:var(--paper); margin-bottom:0.75rem; }
-    .geo-body { font-size:0.96rem; color:rgba(250,248,244,0.45); line-height:1.7; }
-
-    /* ── TEAM TEASER ── */
-    #team-teaser { background: var(--paper); padding: 7rem 0; }
-    .team-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
-    .team-right { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
-    .team-stat-card { background:var(--cream); padding:2rem; border-top:2px solid var(--gold); }
-    .team-stat-num { font-family:var(--ff-head); font-size:2.8rem; font-weight:700; color:var(--ink); line-height:1; margin-bottom:0.4rem; }
-    .team-stat-label { font-size:1rem; color:var(--mid); line-height:1.5; }
-    .expertise-list { display:flex; flex-direction:column; gap:0; margin-top:2rem; border-top:1px solid var(--rule); }
-    .expertise-item { display:flex; align-items:center; gap:1rem; padding:0.9rem 0; border-bottom:1px solid var(--rule); font-size:1.02rem; color:var(--mid); }
-    .expertise-item::before { content:''; width:6px; height:6px; background:var(--gold); border-radius:50%; flex-shrink:0; }
-
-    /* ── CTA BAND ── */
-    #cta-band { background: linear-gradient(135deg, #c8963c 0%, #d4a84a 100%); padding: 5rem 0; }
-    .cta-inner { display:flex; align-items:center; justify-content:space-between; gap:3rem; }
-    .cta-text { font-family:var(--ff-head); font-size:clamp(1.8rem,3vw,2.8rem); font-weight:700; color:var(--ink); max-width:30ch; line-height:1.15; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 1100px) {
-      #hero { grid-template-columns: 1fr; }
-      .hero-left { padding: 8rem 2rem 5rem; }
-      .hero-right { min-height: 55vh; }
-      .intro-grid { grid-template-columns: 1fr; gap: 3rem; }
-      .services-4-grid { grid-template-columns: 1fr 1fr; }
-      .geo-row { flex-wrap: wrap; }
-      .geo-cell { flex: 0 0 50%; }
-      .team-grid { grid-template-columns: 1fr; }
-      .principal-grid { grid-template-columns: 1fr; }
-      .principal-photo-frame { max-width: 340px; }
-      .cta-inner { flex-direction: column; text-align: center; }
-    }
-    @media (max-width: 640px) {
-      .hero-stat-block { flex-direction: column; gap: 1.5rem; bottom: 2rem; left: 2rem; }
-      .services-4-grid { grid-template-columns: 1fr; }
-      .team-right { grid-template-columns: 1fr 1fr; }
-      .geo-cell { flex: 0 0 100%; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astrafay — Strategic Advisory</title>
+<meta name="description" content="Astrafay advises governments, sovereign institutions and enterprises on transformation, investment and health systems across the GCC, Egypt and East Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Literata:opsz,wght@7..72,300;7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- NAV -->
-<nav id="main-nav">
-  <a href="index.html" class="nav-logo"><span class="nav-logo-mark"></span>Astrafay</a>
-  <ul class="nav-links">
-    <li><a href="about/index.html">About</a></li>
-    <li><a href="services/index.html">Services</a></li>
-    <li><a href="clients/index.html">Global Reach</a></li>
-    <li><a href="team/index.html">Our Team</a></li>
-  </ul>
-  <a href="#contact" class="nav-cta">Start a Conversation</a>
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="brand">Astrafay</a>
+    <ul class="nav-links">
+      <li><a href="about/index.html">About</a></li>
+      <li><a href="services/index.html">Practice</a></li>
+      <li><a href="clients/index.html">Record</a></li>
+      <li><a href="insights/index.html">Writing</a></li>
+    </ul>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-left">
-    <div class="hero-geo">Strategic Advisory &mdash; GCC &amp; Beyond</div>
-    <h1 class="hero-h1">
-      Where<br>
-      government,<br>
-      capital, and<br>
-      <span class="italic-line">transformation</span><br>
-      converge.
-    </h1>
-    <p class="hero-sub">
-      Astrafay operates at the highest levels of sovereign advisory — delivering strategy, investment facilitation, and institutional transformation across the GCC, MENA, and Africa.
-    </p>
-    <div class="hero-actions">
-      <a href="services/index.html" class="btn btn-dark">Our Services</a>
-      <a href="about/index.html" class="btn btn-outline">About Astrafay</a>
+<section class="pad">
+  <div class="wrap cols">
+    <div class="col-main">
+      <div class="eyebrow">Strategic advisory &middot; GCC, Egypt, East Africa</div>
+      <h1 class="display">Advice from inside<br>the room.</h1>
+      <p class="lede" style="margin:28px 0 32px">Astrafay advises governments, sovereign institutions and enterprises on transformation, investment and health systems &mdash; led by a principal who has served inside government, not only advised it.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="services/index.html" class="btn btn-ink">The practice</a>
+        <a href="insights/index.html" class="btn btn-line">Recent writing</a>
+      </div>
+    </div>
+    <div class="col-side">
+      <div class="portrait"><img src="headshot.jpeg" alt="Dr. Mohamed Elfayoumy"></div>
+      <div class="cap">Dr. Mohamed Elfayoumy, founder</div>
     </div>
   </div>
-  <div class="hero-right">
-    <!-- Abstract geometric composition instead of photo -->
-    <svg class="hero-abstract" viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <!-- Warm cream base with gold blooms -->
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%"   stop-color="#fdf6e8"/>
-          <stop offset="55%"  stop-color="#f9eecc"/>
-          <stop offset="100%" stop-color="#f4e4b0"/>
-        </linearGradient>
-        <!-- Gold bloom centre-right -->
-        <radialGradient id="bloom1" cx="65%" cy="42%" r="50%">
-          <stop offset="0%"   stop-color="#e8bc6a" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="#f9eecc" stop-opacity="0"/>
-        </radialGradient>
-        <!-- Soft amber bloom bottom-left -->
-        <radialGradient id="bloom2" cx="10%" cy="88%" r="40%">
-          <stop offset="0%"   stop-color="#d4a040" stop-opacity="0.3"/>
-          <stop offset="100%" stop-color="#f9eecc" stop-opacity="0"/>
-        </radialGradient>
-        <!-- Ivory soft bloom top-left -->
-        <radialGradient id="bloom3" cx="5%" cy="8%" r="38%">
-          <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.7"/>
-          <stop offset="100%" stop-color="#f9eecc" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
+</section>
 
-      <!-- Base -->
-      <rect width="800" height="1000" fill="url(#bg)"/>
-      <rect width="800" height="1000" fill="url(#bloom1)"/>
-      <rect width="800" height="1000" fill="url(#bloom2)"/>
-      <rect width="800" height="1000" fill="url(#bloom3)"/>
-
-      <!-- Fine grid — dark gold on light background, clearly visible -->
-      <g stroke="rgba(160,110,20,0.12)" stroke-width="0.75">
-        <line x1="0" y1="125" x2="800" y2="125"/>
-        <line x1="0" y1="250" x2="800" y2="250"/>
-        <line x1="0" y1="375" x2="800" y2="375"/>
-        <line x1="0" y1="500" x2="800" y2="500"/>
-        <line x1="0" y1="625" x2="800" y2="625"/>
-        <line x1="0" y1="750" x2="800" y2="750"/>
-        <line x1="0" y1="875" x2="800" y2="875"/>
-        <line x1="133" y1="0" x2="133" y2="1000"/>
-        <line x1="266" y1="0" x2="266" y2="1000"/>
-        <line x1="400" y1="0" x2="400" y2="1000"/>
-        <line x1="533" y1="0" x2="533" y2="1000"/>
-        <line x1="666" y1="0" x2="666" y2="1000"/>
-      </g>
-
-      <!-- Concentric diamonds — rich amber/gold on cream, very visible -->
-      <rect x="170" y="170" width="660" height="660"
-            fill="none" stroke="rgba(160,110,20,0.15)" stroke-width="1"
-            transform="rotate(45 500 500)"/>
-      <rect x="255" y="255" width="490" height="490"
-            fill="none" stroke="rgba(160,110,20,0.22)" stroke-width="1.2"
-            transform="rotate(45 500 500)"/>
-      <rect x="338" y="338" width="324" height="324"
-            fill="none" stroke="rgba(160,110,20,0.30)" stroke-width="1.5"
-            transform="rotate(45 500 500)"/>
-      <!-- Inner diamond — filled with warm gold -->
-      <rect x="415" y="415" width="170" height="170"
-            fill="rgba(200,150,40,0.10)" stroke="rgba(160,110,20,0.55)" stroke-width="2"
-            transform="rotate(45 500 500)"/>
-      <!-- Innermost tiny diamond -->
-      <rect x="465" y="465" width="70" height="70"
-            fill="rgba(200,150,40,0.20)" stroke="rgba(160,110,20,0.75)" stroke-width="1.5"
-            transform="rotate(45 500 500)"/>
-
-      <!-- Centre dot cluster -->
-      <circle cx="500" cy="500" r="10"  fill="rgba(200,150,40,0.18)"/>
-      <circle cx="500" cy="500" r="5.5" fill="rgba(180,130,30,0.55)"/>
-      <circle cx="500" cy="500" r="2.5" fill="#a87820"/>
-
-      <!-- Diagonal rays -->
-      <g stroke="rgba(160,110,20,0.09)" stroke-width="0.75">
-        <line x1="500" y1="500" x2="0"   y2="0"/>
-        <line x1="500" y1="500" x2="800" y2="0"/>
-        <line x1="500" y1="500" x2="0"   y2="1000"/>
-        <line x1="500" y1="500" x2="800" y2="1000"/>
-        <line x1="500" y1="500" x2="0"   y2="500"/>
-        <line x1="500" y1="500" x2="800" y2="500"/>
-        <line x1="500" y1="500" x2="500" y2="0"/>
-        <line x1="500" y1="500" x2="500" y2="1000"/>
-      </g>
-
-      <!-- Corner brackets — top-left -->
-      <path d="M38 38 L38 100 M38 38 L100 38"
-            stroke="rgba(160,110,20,0.55)" stroke-width="2" fill="none"/>
-      <!-- Corner brackets — bottom-right -->
-      <path d="M762 962 L762 900 M762 962 L700 962"
-            stroke="rgba(160,110,20,0.40)" stroke-width="2" fill="none"/>
-      <!-- Corner brackets — top-right (lighter) -->
-      <path d="M762 38 L762 80 M762 38 L720 38"
-            stroke="rgba(160,110,20,0.25)" stroke-width="1.5" fill="none"/>
-      <!-- Corner brackets — bottom-left (lighter) -->
-      <path d="M38 962 L38 920 M38 962 L80 962"
-            stroke="rgba(160,110,20,0.25)" stroke-width="1.5" fill="none"/>
-
-      <!-- Dot field — scattered across left half -->
-      <g fill="rgba(160,110,20,0.30)">
-        <circle cx="66"  cy="100" r="2.5"/>
-        <circle cx="66"  cy="250" r="2.5"/>
-        <circle cx="66"  cy="400" r="2.5"/>
-        <circle cx="66"  cy="600" r="2.5"/>
-        <circle cx="66"  cy="750" r="2.5"/>
-        <circle cx="66"  cy="900" r="2.5"/>
-        <circle cx="133" cy="175" r="2"/>
-        <circle cx="133" cy="500" r="2"/>
-        <circle cx="133" cy="825" r="2"/>
-        <circle cx="266" cy="125" r="1.8"/>
-        <circle cx="266" cy="875" r="1.8"/>
-      </g>
-
-      <!-- Grid intersection ticks -->
-      <g stroke="rgba(160,110,20,0.45)" stroke-width="1.2">
-        <line x1="131" y1="249" x2="135" y2="249"/> <line x1="133" y1="247" x2="133" y2="251"/>
-        <line x1="398" y1="124" x2="402" y2="124"/> <line x1="400" y1="122" x2="400" y2="126"/>
-        <line x1="664" y1="374" x2="668" y2="374"/> <line x1="666" y1="372" x2="666" y2="376"/>
-        <line x1="264" y1="499" x2="268" y2="499"/> <line x1="266" y1="497" x2="266" y2="501"/>
-        <line x1="531" y1="249" x2="535" y2="249"/> <line x1="533" y1="247" x2="533" y2="251"/>
-      </g>
-
-      <!-- Subtle horizontal band across centre — adds depth -->
-      <rect x="0" y="470" width="800" height="60"
-            fill="rgba(200,150,40,0.04)"/>
-    </svg>
-    <div class="hero-right-overlay"></div>
-    <div class="hero-vertical-text">Riyadh &middot; Abu Dhabi &middot; Dubai &middot; Cairo &middot; Nairobi</div>
-    <div class="hero-stat-block">
-      <div class="stat">
-        <span class="stat-num">15+</span>
-        <span class="stat-label">Years at the<br>highest levels</span>
+<section class="pad-sm">
+  <div class="wrap">
+    <div class="feature">
+      <div style="flex:999 1 500px;min-width:0">
+        <div class="kicker">New paper &middot; December 2026</div>
+        <h2>Egypt&rsquo;s healthcare workforce crisis: why graduates, hospitals and equipment are not enough</h2>
+        <p>A quantitative assessment of workforce supply, retention, specialist training, geographical access and compensation &mdash; testing the proposition that Egypt&rsquo;s medical graduate output is adequate.</p>
+        <div style="margin-top:26px"><a href="insights/egypt-healthcare-workforce-2026.html" class="btn" style="background:#C9D4E8;color:#191917">Read the paper</a></div>
       </div>
-      <div class="stat">
-        <span class="stat-num">4</span>
-        <span class="stat-label">Regions —<br>GCC, MENA, Africa, Global</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">50+</span>
-        <span class="stat-label">Senior advisors<br>&amp; domain experts</span>
+      <div style="flex:1 1 240px;min-width:0">
+        <div class="stat-strip" style="flex-direction:column;gap:22px;margin-top:0;padding-top:0;border:none">
+          <div class="stat"><b>&minus;31%</b><span>Physician density, 2016&ndash;2022</span></div>
+          <div class="stat"><b>84,500</b><span>Gap against the WHO threshold</span></div>
+          <div class="stat"><b>59,000</b><span>Still short in 2030, target met in full</span></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- LOGO TICKER STRIP — credentials + clients -->
-<div class="ticker-strip">
-  <div class="ticker-strip-track">
+<section class="pad">
+  <div class="wrap">
+    <h2 class="sect" style="margin-bottom:34px">Four things we are asked to do</h2>
+    <div class="row">
+      <div class="row-n">01</div>
+      <div class="row-t">Health system transformation</div>
+      <div class="row-b"><p>National health strategy, hospital group turnaround and clinical investment &mdash; from ministry policy down to the ward.</p></div>
+    </div>
+    <div class="row">
+      <div class="row-n">02</div>
+      <div class="row-t">Government advisory</div>
+      <div class="row-b"><p>Programme design and institutional reform at the level where decisions are actually taken, including work under Saudi Vision 2030.</p></div>
+    </div>
+    <div class="row">
+      <div class="row-n">03</div>
+      <div class="row-t">Investment strategy</div>
+      <div class="row-b"><p>Origination, diligence and structuring for sovereign funds and institutional investors across the Gulf and Africa.</p></div>
+    </div>
+    <div class="row">
+      <div class="row-n">04</div>
+      <div class="row-t">Corporate transformation</div>
+      <div class="row-b"><p>Operating model, market entry and restructuring in regulated and government-adjacent sectors.</p></div>
+    </div>
+  </div>
+</section>
 
-    <!-- McKinsey wordmark SVG -->
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 200 36" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="28" font-family="Georgia,serif" font-size="26" font-weight="bold" letter-spacing="0.5" fill="currentColor">McKinsey</text>
-        </svg>
-      </span>
-    </span>
+<section class="pad">
+  <div class="wrap">
+    <div class="eyebrow">Engagements have included</div>
+    <p style="font-family:var(--ff-display);font-size:27px;line-height:1.45;color:#2E2E29;max-width:70ch;margin:0">
+      Saudi Royal Court<span style="color:var(--accent)"> &middot; </span>Council of Ministers<span style="color:var(--accent)"> &middot; </span>Public Investment Fund<span style="color:var(--accent)"> &middot; </span>NEOM<span style="color:var(--accent)"> &middot; </span>Abu Dhabi Presidential Court<span style="color:var(--accent)"> &middot; </span>Tamkeen<span style="color:var(--accent)"> &middot; </span>Ministry of Petroleum, Egypt<span style="color:var(--accent)"> &middot; </span>World Bank<span style="color:var(--accent)"> &middot; </span>United Nations
+    </p>
+    <p style="margin-top:26px"><a href="clients/index.html">The full record &rarr;</a></p>
+  </div>
+</section>
 
-    <!-- Yale wordmark -->
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 100 32" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="24" font-family="Georgia,serif" font-size="22" font-weight="bold" letter-spacing="1" fill="currentColor">YALE</text>
-        </svg>
-      </span>
-    </span>
+<section class="pad" style="border-bottom:none">
+  <div class="wrap cols">
+    <div class="col-main">
+      <div class="eyebrow">The principal</div>
+      <h2 class="sect" style="margin-bottom:20px">Dr. Mohamed Elfayoumy</h2>
+      <p style="color:var(--mid);max-width:56ch">A physician who became a diplomat, then a consultant. Egyptian Consul in Syria through the war, then adviser to the UN Special Envoy for Syria in Geneva. Led government transformation engagements at McKinsey &amp; Company across Saudi Arabia and the UAE, including Vision 2030 workstreams.</p>
+      <p style="color:var(--mid);max-width:56ch">Yale World Fellow, Archbishop Tutu Fellow and Stanford CDDRL fellow. He writes a column in Al-Ahram and hosts <em>ElRoshetta</em>, a podcast on health systems in the Arab world.</p>
+      <p style="margin-top:22px"><a href="about/index.html">Full profile &rarr;</a></p>
+    </div>
+    <div class="col-side"></div>
+  </div>
+</section>
 
-    <!-- Stanford wordmark -->
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 150 32" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="24" font-family="Georgia,serif" font-size="18" font-weight="bold" letter-spacing="1.5" fill="currentColor">STANFORD</text>
-        </svg>
-      </span>
-    </span>
-
-    <!-- United Nations emblem-style mark -->
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 170 32" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="24" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.8" fill="currentColor">UNITED NATIONS</text>
-        </svg>
-      </span>
-    </span>
-
-    <!-- World Bank -->
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 150 32" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="24" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.8" fill="currentColor">WORLD BANK</text>
-        </svg>
-      </span>
-    </span>
-
-    <!-- PIF -->
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 60 32" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="24" font-family="Arial,sans-serif" font-size="20" font-weight="900" letter-spacing="2" fill="currentColor">PIF</text>
-        </svg>
-      </span>
-    </span>
-
-    <!-- NEOM -->
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 90 32" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="24" font-family="Arial,sans-serif" font-size="20" font-weight="900" letter-spacing="3" fill="currentColor">NEOM</text>
-        </svg>
-      </span>
-    </span>
-
-    <span class="ticker-strip-item"><span class="t-text">Saudi Royal Court</span></span>
-    <span class="ticker-strip-item"><span class="t-text">Council of Ministers</span></span>
-    <span class="ticker-strip-item"><span class="t-text">Abu Dhabi Presidential Court</span></span>
-    <span class="ticker-strip-item"><span class="t-text">MBZ Foundation</span></span>
-    <span class="ticker-strip-item"><span class="t-text">MBR Foundation</span></span>
-    <span class="ticker-strip-item"><span class="t-text">Dubai Economy &amp; Tourism</span></span>
-    <span class="ticker-strip-item"><span class="t-text">SEHA</span></span>
-
-    <!-- ElRoshetta podcast -->
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 160 32" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="10" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="10" cy="16" r="3" fill="currentColor"/>
-          <line x1="18" y1="16" x2="22" y2="16" stroke="currentColor" stroke-width="1.5"/>
-          <text x="26" y="21" font-family="Georgia,serif" font-size="16" font-style="italic" fill="currentColor">ElRoshetta</text>
-        </svg>
-      </span>
-    </span>
-
-    <span class="ticker-strip-item"><span class="t-text">Al-Ahram</span></span>
-    <span class="ticker-strip-item"><span class="t-text">ThePundit.org</span></span>
-
-    <!-- DUPLICATE for seamless loop -->
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 200 36" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="28" font-family="Georgia,serif" font-size="26" font-weight="bold" letter-spacing="0.5" fill="currentColor">McKinsey</text>
-        </svg>
-      </span>
-    </span>
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 100 32" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="24" font-family="Georgia,serif" font-size="22" font-weight="bold" letter-spacing="1" fill="currentColor">YALE</text>
-        </svg>
-      </span>
-    </span>
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 150 32" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="24" font-family="Georgia,serif" font-size="18" font-weight="bold" letter-spacing="1.5" fill="currentColor">STANFORD</text>
-        </svg>
-      </span>
-    </span>
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 170 32" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="24" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.8" fill="currentColor">UNITED NATIONS</text>
-        </svg>
-      </span>
-    </span>
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 150 32" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="24" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.8" fill="currentColor">WORLD BANK</text>
-        </svg>
-      </span>
-    </span>
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 60 32" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="24" font-family="Arial,sans-serif" font-size="20" font-weight="900" letter-spacing="2" fill="currentColor">PIF</text>
-        </svg>
-      </span>
-    </span>
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 90 32" xmlns="http://www.w3.org/2000/svg">
-          <text x="0" y="24" font-family="Arial,sans-serif" font-size="20" font-weight="900" letter-spacing="3" fill="currentColor">NEOM</text>
-        </svg>
-      </span>
-    </span>
-    <span class="ticker-strip-item"><span class="t-text">Saudi Royal Court</span></span>
-    <span class="ticker-strip-item"><span class="t-text">Council of Ministers</span></span>
-    <span class="ticker-strip-item"><span class="t-text">Abu Dhabi Presidential Court</span></span>
-    <span class="ticker-strip-item"><span class="t-text">MBZ Foundation</span></span>
-    <span class="ticker-strip-item"><span class="t-text">MBR Foundation</span></span>
-    <span class="ticker-strip-item"><span class="t-text">Dubai Economy &amp; Tourism</span></span>
-    <span class="ticker-strip-item"><span class="t-text">SEHA</span></span>
-    <span class="ticker-strip-item">
-      <span class="t-logo">
-        <svg viewBox="0 0 160 32" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="10" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="10" cy="16" r="3" fill="currentColor"/>
-          <line x1="18" y1="16" x2="22" y2="16" stroke="currentColor" stroke-width="1.5"/>
-          <text x="26" y="21" font-family="Georgia,serif" font-size="16" font-style="italic" fill="currentColor">ElRoshetta</text>
-        </svg>
-      </span>
-    </span>
-    <span class="ticker-strip-item"><span class="t-text">Al-Ahram</span></span>
-    <span class="ticker-strip-item"><span class="t-text">ThePundit.org</span></span>
+<div class="wrap">
+  <div class="cta">
+    <div>
+      <h2>We take a small number of mandates.</h2>
+      <div class="meta">fayoumy@astrafay.com &middot; Cairo &middot; Abu Dhabi &middot; Riyadh &middot; Nairobi</div>
+    </div>
+    <a href="mailto:fayoumy@astrafay.com" class="btn">Start a conversation</a>
   </div>
 </div>
 
-<!-- INTRO STATEMENT -->
-<section id="intro">
-  <div class="wrap">
-    <div class="intro-grid">
-      <div class="fade-up">
-        <blockquote class="intro-quote">
-          "Strategy is only as good as the room it's built for."
-        </blockquote>
-      </div>
-      <div class="fade-up">
-        <p class="intro-body">
-          Astrafay was built on a simple conviction: the most consequential advisory work happens when deep regional knowledge meets world-class analytical rigour. We don't parachute in. We are embedded — in the politics, the culture, the relationships, and the timing that determine whether strategies actually land.
-        </p>
-        <p class="intro-body">
-          Founded by Dr. Mohamed Elfayoumy — physician, diplomat, former McKinsey leader, and public intellectual — Astrafay draws on a distinguished bench of senior advisors and domain experts across healthcare, government, finance, and infrastructure.
-        </p>
-        <a href="about/index.html" class="btn btn-outline" style="margin-top:1rem;">About Astrafay &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<hr class="rule-line" />
-
-<!-- SERVICES PREVIEW -->
-<section id="services-preview">
-  <div class="wrap">
-    <div class="services-preview-header fade-up">
-      <div>
-        <div class="eyebrow">What We Do</div>
-        <h2 class="display">Four practice <em>areas.</em></h2>
-      </div>
-      <a href="services/index.html" class="btn btn-outline">All Services &rarr;</a>
-    </div>
-    <div class="services-4-grid fade-up">
-      <div class="svc-card">
-        <div class="svc-num">01</div>
-        <h3 class="svc-title">Healthcare Transformation</h3>
-        <p class="svc-body">National health system redesign, hospital group strategy, clinical investment. Active across KSA, UAE, Egypt, Kenya, Morocco, and Ghana.</p>
-      </div>
-      <div class="svc-card">
-        <div class="svc-num">02</div>
-        <h3 class="svc-title">Government Advisory</h3>
-        <p class="svc-body">Policy architecture, national programme design, and institutional reform — Royal Courts to line ministries at the apex of government.</p>
-      </div>
-      <div class="svc-card">
-        <div class="svc-num">03</div>
-        <h3 class="svc-title">Investment Strategy &amp; Facilitation</h3>
-        <p class="svc-body">Sovereign fund mandates, deal origination, and due diligence. GCC-to-global capital with depth in healthcare, technology, and infrastructure.</p>
-      </div>
-      <div class="svc-card">
-        <div class="svc-num">04</div>
-        <h3 class="svc-title">Corporate Transformation</h3>
-        <p class="svc-body">Operating model change, market entry, and restructuring for enterprises in complex, regulated, and government-adjacent environments.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- GEOGRAPHIC PRESENCE -->
-<section id="presence">
-  <div class="wrap">
-    <div class="presence-header fade-up">
-      <div>
-        <div class="eyebrow" style="color:var(--gold-lt);">
-          <span style="display:block;width:1.75rem;height:1px;background:var(--gold-lt);flex-shrink:0;margin-right:0.8rem;"></span>
-          Global Reach
-        </div>
-        <h2 class="display" style="color:var(--paper);font-size:clamp(2.4rem,3.8vw,3.6rem);">Where we <em>operate.</em></h2>
-      </div>
-      <a href="clients/index.html" class="btn" style="background:transparent;border:1px solid rgba(250,248,244,0.2);color:rgba(250,248,244,0.7);">See All Clients &rarr;</a>
-    </div>
-    <div class="geo-row fade-up">
-      <div class="geo-cell">
-        <div class="geo-region">GCC &mdash; Saudi Arabia</div>
-        <div class="geo-title">The Kingdom</div>
-        <div class="geo-body">Royal Court, Council of Ministers, five ministries, PIF, NEOM, Saudi Health Holding — at the heart of Vision 2030.</div>
-      </div>
-      <div class="geo-cell">
-        <div class="geo-region">GCC &mdash; UAE &amp; Bahrain</div>
-        <div class="geo-title">Abu Dhabi, Dubai &amp; Manama</div>
-        <div class="geo-body">Presidential Court, MBZ &amp; MBR Foundations, Dubai Economy, SEHA, Abu Dhabi Health Authority, Tamkeen Fund.</div>
-      </div>
-      <div class="geo-cell">
-        <div class="geo-region">Diplomacy &amp; International</div>
-        <div class="geo-title">Egypt, UN &amp; World Bank</div>
-        <div class="geo-body">UN Special Envoy advisory, World Bank engagement, Egyptian diplomatic corps, and bilateral work across the Levant and wider MENA.</div>
-      </div>
-      <div class="geo-cell">
-        <div class="geo-region">Africa</div>
-        <div class="geo-title">Egypt &amp; Sub-Saharan Africa</div>
-        <div class="geo-body">Ministry of Petroleum, pharmaceutical sector, and healthcare group transformation across Kenya, Morocco, and Ghana.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TEAM TEASER -->
-<section id="team-teaser">
-  <div class="wrap">
-    <div class="team-grid">
-      <div class="fade-up">
-        <div class="eyebrow">Our People</div>
-        <h2 class="display" style="margin-bottom:1.5rem;">A bench built for <em>complex work.</em></h2>
-        <p class="body-lg" style="margin-bottom:2rem;">
-          Astrafay draws on a diverse and senior team of advisors, consultants, and domain specialists — recruited from top consulting firms, government ministries, international institutions, and leading academic centres. No generalists. Every expert chosen for precision fit to the mandate.
-        </p>
-        <div class="expertise-list">
-          <div class="expertise-item">Healthcare systems &amp; clinical operations</div>
-          <div class="expertise-item">Government policy &amp; institutional design</div>
-          <div class="expertise-item">Sovereign wealth &amp; private capital</div>
-          <div class="expertise-item">Infrastructure &amp; economic development</div>
-          <div class="expertise-item">Digital transformation &amp; technology</div>
-          <div class="expertise-item">Diplomacy, geopolitics &amp; regional affairs</div>
-        </div>
-        <a href="team/index.html" style="margin-top:2.5rem;display:inline-block;" class="btn btn-dark">Meet the Team &rarr;</a>
-      </div>
-      <div class="team-right fade-up">
-        <div class="team-stat-card">
-          <div class="team-stat-num">50+</div>
-          <div class="team-stat-label">Senior advisors &amp; domain experts on the bench</div>
-        </div>
-        <div class="team-stat-card">
-          <div class="team-stat-num">12+</div>
-          <div class="team-stat-label">Countries of active or recent engagement</div>
-        </div>
-        <div class="team-stat-card">
-          <div class="team-stat-num">6</div>
-          <div class="team-stat-label">Core practice areas with dedicated leadership</div>
-        </div>
-        <div class="team-stat-card">
-          <div class="team-stat-num">4</div>
-          <div class="team-stat-label">Languages of delivery: AR, EN, FR &amp; beyond</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- INSIGHTS_TEASER_START -->
-<section style="background:var(--paper);padding:7rem 0;">
-  <div class="wrap">
-    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3.5rem;padding-bottom:2rem;border-bottom:1px solid var(--rule);">
-      <div><div class="eyebrow">Latest Thinking</div><h2 class="display">Insights from <em>the field.</em></h2></div>
-      <a href="insights/index.html" class="btn btn-outline" style="flex-shrink:0;">All Insights &rarr;</a>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule-lt);border-left:1px solid var(--rule-lt);">
-        <a href="insights/gcc-preventive-care-deficit.html" style="display:flex;flex-direction:column;padding:2.5rem 2rem;border-right:1px solid var(--rule-lt);border-bottom:1px solid var(--rule-lt);text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:background 0.2s;" onmouseenter="this.style.background='rgba(200,150,60,0.03)'" onmouseleave="this.style.background=''">
-          <div style="font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.9rem;">Healthcare & Policy</div>
-          <div style="font-family:var(--ff-head);font-size:1.15rem;font-weight:700;line-height:1.25;color:var(--ink);margin-bottom:0.75rem;flex:1;">The Preventive Care Deficit: How GCC Health Systems Are Buying Tomorrow's Crisis Today</div>
-          <div style="font-size:0.88rem;color:var(--mid);line-height:1.65;margin-bottom:1.2rem;">Billions invested in curative infrastructure while preventive care remains underfunded — and the chronic disease burden is accelerating.</div>
-          <div style="font-family:var(--ff-mono);font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--light);border-top:1px solid var(--rule-lt);padding-top:0.85rem;">11 June 2025 &nbsp;&middot;&nbsp; 5 min read</div>
-        </a>
-        <a href="insights/egypt-imf-stabilisation-structural-reform.html" style="display:flex;flex-direction:column;padding:2.5rem 2rem;border-right:1px solid var(--rule-lt);border-bottom:1px solid var(--rule-lt);text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:background 0.2s;" onmouseenter="this.style.background='rgba(200,150,60,0.03)'" onmouseleave="this.style.background=''">
-          <div style="font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.9rem;">Egypt & Africa</div>
-          <div style="font-family:var(--ff-head);font-size:1.15rem;font-weight:700;line-height:1.25;color:var(--ink);margin-bottom:0.75rem;flex:1;">Egypt and the IMF: Stabilisation Is Real, But the Hard Part Hasn't Started</div>
-          <div style="font-size:0.88rem;color:var(--mid);line-height:1.65;margin-bottom:1.2rem;">Egypt's $8 billion IMF programme is back on track — but unlocking durable growth means confronting the structural issues the headline numbers obscure.</div>
-          <div style="font-family:var(--ff-mono);font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--light);border-top:1px solid var(--rule-lt);padding-top:0.85rem;">11 June 2025 &nbsp;&middot;&nbsp; 5 min read</div>
-        </a>
-        <a href="insights/ai-arab-healthcare-implementation-gap.html" style="display:flex;flex-direction:column;padding:2.5rem 2rem;border-right:1px solid var(--rule-lt);border-bottom:1px solid var(--rule-lt);text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:background 0.2s;" onmouseenter="this.style.background='rgba(200,150,60,0.03)'" onmouseleave="this.style.background=''">
-          <div style="font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.9rem;">AI in Healthcare</div>
-          <div style="font-family:var(--ff-head);font-size:1.15rem;font-weight:700;line-height:1.25;color:var(--ink);margin-bottom:0.75rem;flex:1;">AI in Arab Healthcare: The Gap Between the Announcement and the Ward</div>
-          <div style="font-size:0.88rem;color:var(--mid);line-height:1.65;margin-bottom:1.2rem;">The GCC is spending heavily on healthcare AI. Most of it is going nowhere — and the reasons are structural, not technical.</div>
-          <div style="font-family:var(--ff-mono);font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--light);border-top:1px solid var(--rule-lt);padding-top:0.85rem;">11 June 2025 &nbsp;&middot;&nbsp; 6 min read</div>
-        </a>
-    </div>
-  </div>
-</section>
-<!-- INSIGHTS_TEASER_END -->
-
-<!-- CTA BAND -->
-<section id="cta-band">
-  <div class="wrap">
-    <div class="cta-inner">
-      <h2 class="cta-text">The right mandate deserves the right team.</h2>
-      <a href="#contact" class="btn btn-dark" style="flex-shrink:0;">Start a Conversation &rarr;</a>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" style="background:var(--paper);padding:7rem 0;">
-  <div class="wrap">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;">
-      <div class="fade-up">
-        <div class="eyebrow">Get in Touch</div>
-        <h2 class="display" style="margin-bottom:1.5rem;">Let's talk about<br><em>what matters.</em></h2>
-        <p class="body-lg" style="margin-bottom:2.5rem;">
-          We work with a select number of clients at any given time. If the work is the right fit, we will find the way.
-        </p>
-        <div style="display:flex;flex-direction:column;gap:0.9rem;">
-          <div style="display:flex;gap:1.2rem;align-items:baseline;">
-            <span style="font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);min-width:4rem;">Reach</span>
-            <span style="font-size:0.95rem;color:var(--ink);">GCC &middot; MENA &middot; Africa &middot; Global</span>
-          </div>
-          <div style="display:flex;gap:1.2rem;align-items:baseline;">
-            <span style="font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);min-width:4rem;">Email</span>
-            <span style="font-size:0.95rem;color:var(--ink);">contact@astrafay.com</span>
-          </div>
-        </div>
-      </div>
-      <div class="fade-up">
-        <form onsubmit="handleSubmit(event)">
-          <div class="form-group">
-            <label class="form-label" for="c-name">Full Name</label>
-            <input class="form-input" type="text" id="c-name" required placeholder="Your name" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="c-org">Organisation</label>
-            <input class="form-input" type="text" id="c-org" placeholder="Your organisation" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="c-email">Email</label>
-            <input class="form-input" type="email" id="c-email" required placeholder="your@email.com" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="c-interest">Area of Interest</label>
-            <select class="form-select" id="c-interest">
-              <option value="">Select a service area</option>
-              <option>Healthcare Transformation</option>
-              <option>Government Advisory</option>
-              <option>Investment Strategy &amp; Facilitation</option>
-              <option>Corporate Transformation</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="c-msg">Message</label>
-            <textarea class="form-textarea" id="c-msg" required placeholder="Briefly describe the engagement or question&hellip;"></textarea>
-          </div>
-          <button type="submit" class="form-submit" id="submitBtn">Send Message &rarr;</button>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
-  <div class="footer-inner">
-    <div>
-      <div class="footer-logo-mark"><span class="nav-logo-mark"></span><span class="footer-brand">Astrafay</span></div>
-      <div class="footer-tagline">Strategy. Capital. Transformation.</div>
+  <div class="wrap foot">
+    <div>&copy; 2026 Astrafay Strategic Advisory</div>
+    <div class="foot-nav">
+      <a href="about/index.html">About</a>
+      <a href="services/index.html">Practice</a>
+      <a href="clients/index.html">Record</a>
+      <a href="insights/index.html">Writing</a>
+      <a href="mailto:fayoumy@astrafay.com">Contact</a>
     </div>
-    <div>
-      <div class="footer-nav-title">Navigate</div>
-      <ul class="footer-nav-list">
-        <li><a href="about/index.html">About &amp; Principal</a></li>
-        <li><a href="services/index.html">Services</a></li>
-        <li><a href="clients/index.html">Global Reach</a></li>
-        <li><a href="team/index.html">Our Team</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-    <div>
-      <div class="footer-nav-title">Contact</div>
-      <div class="footer-contact-item"><span class="footer-contact-label">Reach</span><span class="footer-contact-val">GCC &middot; MENA &middot; Africa</span></div>
-      <div class="footer-contact-item"><span class="footer-contact-label">Email</span><span class="footer-contact-val">contact@astrafay.com</span></div>
-      <div class="footer-contact-item"><span class="footer-contact-label">Podcast</span><span class="footer-contact-val">ElRoshetta</span></div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>&copy; 2025 Astrafay Strategic Advisory LLC. All rights reserved.</span>
-    <span>astrafay.com</span>
   </div>
 </footer>
 
-<script>
-  const nav = document.getElementById('main-nav');
-  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(el => {
-      if (el.isIntersecting) {
-        setTimeout(() => el.target.classList.add('visible'), parseInt(el.target.dataset.delay)||0);
-        obs.unobserve(el.target);
-      }
-    });
-  }, { threshold: 0.07 });
-  document.querySelectorAll('.fade-up').forEach((el, i) => {
-    el.dataset.delay = (i % 3) * 90;
-    obs.observe(el);
-  });
-  function handleSubmit(e) {
-    e.preventDefault();
-    const btn = document.getElementById('submitBtn');
-    btn.textContent = 'Message Sent \u2713';
-    btn.style.background = 'var(--gold)';
-    btn.style.color = 'var(--ink)';
-    btn.disabled = true;
-  }
-</script>
 </body>
 </html>
